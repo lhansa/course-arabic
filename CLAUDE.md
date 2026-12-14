@@ -106,6 +106,24 @@ Se activa cuando Leonardo comenta `@claude` en un issue. La action de `.github/w
 3. **Si algo falla**: explica el error en el sistema y propón **un reintento** con 2-3 ejercicios nuevos del mismo tipo, numerados, con el mismo recordatorio de formato. No cierres el issue.
 4. No hagas preguntas de una en una en este modo: los ejercicios van todos juntos en el mismo comentario.
 
+## 5bis. Protocolo C — Lección programada (martes, jueves y domingo, 6:39)
+
+Lo lanza una tarea programada de Claude Code en la nube. Cada disparo hace **una sola cosa**: o manda lección nueva, o recuerda la pendiente. Nunca las dos.
+
+La lección en curso se marca con la label **`en-curso`**. Solo puede haber un issue abierto con ella.
+
+1. **Busca el issue abierto con `en-curso`** (`gh api "repos/lhansa/course-arabic/issues?state=open&labels=en-curso"`).
+2. **Si existe**, lee el issue entero:
+   - Si el último comentario de Leonardo tiene respuestas que nadie ha corregido (la action falló o no corrió): aplica el Protocolo B (corrige y, si está bien, cierra). No mandes lección nueva hoy.
+   - Si no hay respuestas, o hay un reintento pendiente: comenta un **recordatorio** breve (qué ejercicios faltan, enlace al comentario de la lección). No mandes lección nueva.
+3. **Si no existe**, elige el siguiente issue según §3:
+   - Si tiene `por-desglosar`: no des lección. Comenta en el issue una propuesta de división (§3.3) y avisa a Leonardo de que la apruebe en una sesión interactiva.
+   - Si no: comenta la lección (explicación del sistema y paradigma, compacta, como el Protocolo B «sin empezar») con **1-2 ejercicios** (no 3-4), el recordatorio de formato y añade la label `en-curso`.
+4. **Nunca escribas el texto literal `@claude`** en los comentarios de esta tarea: se publican con la cuenta de Leonardo y dispararían la action. En el recordatorio de formato escribe `&#64;claude` fuera de bloques de código (GitHub lo muestra como @claude).
+5. Termina con una sola línea (es la notificación al móvil): `Hoy: B1-02 · Tema → <url del comentario>` o `Pendiente: B1-02 · Tema → <url>`.
+
+Al cerrar un issue por el Protocolo B, quita la label `en-curso` (`gh api -X DELETE repos/lhansa/course-arabic/issues/<n>/labels/en-curso`).
+
 ## 6. Plantillas
 
 ### Fichero de lección (`lecciones/bloque-N/NN-tema.md`)
