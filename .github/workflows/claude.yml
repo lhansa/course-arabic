@@ -11,10 +11,11 @@ concurrency:
 
 jobs:
   claude:
-    # Solo comentarios en issues (no en PRs) que mencionen @claude.
+    # Solo comentarios en issues (no en PRs) que EMPIECEN por @claude
+    # (así los comentarios de la tarea programada, que citan el formato, no la disparan).
     if: |
       github.event.issue.pull_request == null &&
-      contains(github.event.comment.body, '@claude')
+      startsWith(github.event.comment.body, '@claude')
     runs-on: ubuntu-latest
     permissions:
       contents: write   # commit y push de la lección a main
