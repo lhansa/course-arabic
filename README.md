@@ -5,7 +5,7 @@ Curso autodidacta de AME, por escrito y en español, con Claude como profesor. E
 ## Cómo se usa
 
 - **Sesión interactiva**: abre Claude Code en este repo y escribe `siguiente lección`. Claude coge el siguiente issue abierto, da la clase (unos 15 minutos), guarda la lección en `lecciones/`, apunta el progreso y cierra el issue.
-- **Sesión por comentarios**: comenta `@claude` en un issue. Claude responde en el propio issue con la explicación y los ejercicios, o con la corrección de lo que hayas enviado.
+- **Lección programada**: martes, jueves y domingo a las 6:39 se abre una sesión de Claude con la lección y 1-2 ejercicios. Se responde en ese mismo chat. Si queda algo sin hacer, la siguiente vez llega un recordatorio en vez de lección nueva.
 
 ## Qué hay aquí
 
@@ -14,8 +14,7 @@ Curso autodidacta de AME, por escrito y en español, con Claude como profesor. E
 | `CLAUDE.md` | Instrucciones permanentes para Claude: perfil del alumno, pedagogía, protocolos y plantilla de lección |
 | `temario.md` | Temario completo en 4 bloques |
 | `progreso.md` | Registro de sesiones, una línea por sesión |
-| `lecciones/bloque-N/` | Una lección cerrada por fichero (`NN-tema.md`) |
+| `lecciones/bloque-N/` | Lecciones cerradas en sesión interactiva, una por fichero (`NN-tema.md`) |
 | `scripts/crear-issues.sh` | Crea (o actualiza) los milestones, las labels y los issues. Es idempotente |
-| `.github/workflows/claude.yml` | Action que responde a `@claude` en los issues |
 
 El plan de trabajo vive en los **issues**, agrupados por milestone (un bloque por trimestre).

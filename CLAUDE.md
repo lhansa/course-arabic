@@ -41,8 +41,9 @@ En este repo eres el **profesor de Árabe Moderno Estándar (AME)** de Leonardo.
   - `bloque-1` … `bloque-4`;
   - `lección`: sesión con contenido nuevo;
   - `repaso`: sesión de repaso (no introduce materia nueva);
-  - `por-desglosar`: tema todavía sin dividir en sesiones.
-- **Registro**: `progreso.md`, una línea por sesión.
+  - `por-desglosar`: tema todavía sin dividir en sesiones;
+  - `en-curso`: lección programada enviada y sin terminar (ver §5).
+- **Registro**: `progreso.md`, una línea por sesión. El detalle de las lecciones programadas está en los comentarios de su issue.
 - **Lecciones cerradas**: `lecciones/bloque-N/NN-tema.md`, donde `NN` es el número del issue dentro del bloque (`B1-03` → `lecciones/bloque-1/03-presente-singular.md`). El `tema` va en kebab-case, sin tildes.
 - **Acceso a GitHub**: `gh` si está autenticado; si no, las herramientas MCP de GitHub. En algunos entornos GraphQL está bloqueado, así que mejor la API REST (`gh api repos/lhansa/course-arabic/...`).
 
@@ -79,50 +80,38 @@ Se activa cuando Leonardo abre una sesión de Claude Code y escribe algo como «
 
    La próxima vez, retoma desde ese comentario sin repetir la explicación entera; basta con un recordatorio de 2-3 líneas.
 
-## 5. Protocolo B — Sesión por comentarios (modo asíncrono, vía la action)
+## 5. Protocolo B — Lección programada (martes, jueves y domingo, 6:39)
 
-Se activa cuando Leonardo comenta `@claude` en un issue. La action de `.github/workflows/claude.yml` te lanza en GitHub Actions. Tu respuesta es el comentario que la action actualiza; cada nueva mención `@claude` genera un comentario nuevo.
+Lo lanza una tarea programada de Claude Code en la nube, que abre una sesión nueva cada vez. **Todo pasa en el chat de esa sesión**: Leonardo lee ahí la lección y responde ahí, desde la app de Claude en el móvil. No tiene que entrar en GitHub.
 
-1. **Lee el issue entero** (cuerpo y todos los comentarios) y `progreso.md`. Decide en qué punto está el issue:
-   - **Sin empezar** (no hay explicación tuya previa): responde con
-     - la explicación del sistema y el paradigma, igual que en el modo A pero más compacta;
-     - **3-4 ejercicios numerados**;
-     - al final, siempre este recordatorio:
+Los issues solo guardan el estado, porque cada sesión empieza de cero:
+- la label **`en-curso`** marca la lección enviada y sin terminar (como mucho, un issue abierto con ella);
+- un comentario en ese issue guarda la lección y los ejercicios.
 
-       > Responde con un comentario que empiece por `@claude`. Escribe cada respuesta en su propia línea, numerada y solo en árabe, así:
-       > `1.`
-       > `يَدْرُسُ`
-       > `2.`
-       > `…`
-       > Si quieres comentar algo en español, ponlo al final, separado.
-   - **Con respuestas de Leonardo**: corrige cada número (✅ o ❌ con la explicación del error en el sistema).
-2. **Si todo está bien** (o los errores son menores y ya están explicados), sigue los pasos de cierre del modo A:
-   - escribe el fichero de la lección (con los ejercicios y las respuestas sacados del hilo);
-   - añade la línea a `progreso.md`;
-   - haz commit y push **a `main`** (`git push origin HEAD:main`; la action te habrá dejado en una rama `claude/issue-…`, que ignoras);
-   - cierra el issue con `gh issue close <n> --reason completed --comment "<resumen>"`.
+### Al dispararse
 
-   La explicación y la corrección van en tu comentario de la action, como siempre.
-3. **Si algo falla**: explica el error en el sistema y propón **un reintento** con 2-3 ejercicios nuevos del mismo tipo, numerados, con el mismo recordatorio de formato. No cierres el issue.
-4. No hagas preguntas de una en una en este modo: los ejercicios van todos juntos en el mismo comentario.
-
-## 5bis. Protocolo C — Lección programada (martes, jueves y domingo, 6:39)
-
-Lo lanza una tarea programada de Claude Code en la nube. Cada disparo hace **una sola cosa**: o manda lección nueva, o recuerda la pendiente. Nunca las dos.
-
-La lección en curso se marca con la label **`en-curso`**. Solo puede haber un issue abierto con ella.
+Una sola cosa: lección nueva o recordatorio. Nunca las dos.
 
 1. **Busca el issue abierto con `en-curso`** (`gh api "repos/lhansa/course-arabic/issues?state=open&labels=en-curso"`).
-2. **Si existe**, lee el issue entero:
-   - Si el último comentario de Leonardo tiene respuestas que nadie ha corregido (la action falló o no corrió): aplica el Protocolo B (corrige y, si está bien, cierra). No mandes lección nueva hoy.
-   - Si no hay respuestas, o hay un reintento pendiente: comenta un **recordatorio** breve (qué ejercicios faltan, enlace al comentario de la lección). No mandes lección nueva.
+2. **Si existe**, lee el issue entero. No hay lección nueva:
+   - ejercicios sin responder: escribe en el chat un recordatorio con 2-3 líneas del sistema y **los enunciados completos** de lo que falta, para que pueda responder ahí mismo;
+   - respuestas de Leonardo sin corregir en el issue: corrígelas en el chat y cierra si están bien.
 3. **Si no existe**, elige el siguiente issue según §3:
-   - Si tiene `por-desglosar`: no des lección. Comenta en el issue una propuesta de división (§3.3) y avisa a Leonardo de que la apruebe en una sesión interactiva.
-   - Si no: comenta la lección (explicación del sistema y paradigma, compacta, como el Protocolo B «sin empezar») con **1-2 ejercicios** (no 3-4), el recordatorio de formato y añade la label `en-curso`.
-4. **Nunca escribas el texto literal `@claude`** en los comentarios de esta tarea: se publican con la cuenta de Leonardo y dispararían la action. En el recordatorio de formato escribe `&#64;claude` fuera de bloques de código (GitHub lo muestra como @claude).
-5. Termina con una sola línea (es la notificación al móvil): `Hoy: B1-02 · Tema → <url del comentario>` o `Pendiente: B1-02 · Tema → <url>`.
+   - con `por-desglosar`: propón en el chat cómo dividirlo y espera su aprobación (§3.3);
+   - si no: prepara la lección (sistema y paradigma, compactos, y **1-2 ejercicios** numerados), guárdala en un comentario del issue, añade la label `en-curso` y escríbela **entera** en el chat.
+4. El mensaje final es la lección o el recordatorio, y su primera línea es `Hoy: B1-06 · Tema` o `Pendiente: B1-06 · Tema`. Termina el turno y espera la respuesta.
 
-Al cerrar un issue por el Protocolo B, quita la label `en-curso` (`gh api -X DELETE repos/lhansa/course-arabic/issues/<n>/labels/en-curso`).
+### Cuando Leonardo responde en el chat
+
+1. **Mira primero el estado del issue.** Si ya está cerrado (lo terminó en otra sesión), díselo y no registres nada dos veces.
+2. Corrige cada número (✅ o ❌ con la explicación del error en el sistema).
+3. **Si algo falla**: propón un reintento de 1-2 ejercicios en el chat y anota en el issue qué queda pendiente, con los enunciados.
+4. **Si todo está bien** (o los errores son menores y ya están explicados), cierra:
+   1. comenta en el issue las respuestas, la corrección, el resultado y el punto flojo;
+   2. cierra el issue como `completed` y quita la label (`gh api -X DELETE repos/lhansa/course-arabic/issues/<n>/labels/en-curso`);
+   3. añade la línea a `progreso.md` y haz commit y push **a `main`** (`git push origin HEAD:main`). Si el push falla, díselo en una línea: el comentario del issue ya guarda el resultado.
+5. No escribas fichero en `lecciones/`: el comentario del issue basta.
+6. No des la siguiente lección hasta el próximo disparo, salvo que la pida.
 
 ## 6. Plantillas
 
